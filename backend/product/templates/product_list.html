@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #417394;
+        }
+        a {
+            color: #417394;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #d99f46;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #fff;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        li img {
+            margin-right: 15px;
+            border-radius: 4px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        .product-info {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+        .product-info a {
+            margin-right: 15px;
+            font-weight: 500;
+        }
+        .buttons {
+            display: flex;
+            align-items: center;
+        }
+        button {
+            background: #417394;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #d99f46;
+        }
+        .buttons a button:hover {
+            background: #24648f;
+        }
+        form button {
+            background: #d99f46;
+        }
+        form button:hover {
+            background: #c98936;
+        }
+        .add-product {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #417394;
+            color: #fff;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+        .add-product:hover {
+            background: #2a6288;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 'index' %}">Back to site</a>
+    <h1>Product List</h1>
+    <a class="add-product" href="{% url 'product_create' %}">Add New Product</a>
+    <ul>
+        {% for product in products %}
+            <li>
+                <div class="product-info">
+                    <a href="{% url 'product_detail' product.pk %}">
+                        <img src="{{ product.path.url }}" alt="{{ product.nom }}" style="width:100px;height:auto;">
+                    </a>
+                    <a href="{% url 'product_detail' product.pk %}">
+                        {{ product.nom }}
+                    </a>
+                </div>
+                <div class="buttons">
+                    <a href="{% url 'product_update' product.pk %}"><button>Edit</button></a>
+                    <form action="{% url 'product_delete' product.pk %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'index' %}">Back to site</a>
+</body>
+</html>

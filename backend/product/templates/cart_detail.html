@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Cart Details</h1>
+  <ul>
+    {% for item in products %}
+      <li>
+        <strong>{{ item.product.nom }}</strong> - Price: {{ item.product.prix }} - Quantity: {{ item.quantity }}
+      </li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'confirm_order' commande.id %}">Confirm Order</a>
+{% endblock %}

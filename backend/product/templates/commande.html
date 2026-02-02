@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #417394;
+        }
+        h2 {
+            color: #417394;
+        }
+        a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #fff;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .order-info {
+            flex-grow: 1;
+        }
+        button {
+            background: #417394;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            margin-right: 10px;
+        }
+        .forward {
+            background: #417394;
+        }
+        .forward:hover {
+            background: #225272;
+        }
+        button:hover {
+            background: #d99f46;
+        }
+        form button {
+            background: #d99f46;
+        }
+        form button:hover {
+            background: #b97e30;
+        }
+    </style>
+</head>
+<body>
+    <h1>Orders</h1>
+    <button class="forward" ><a href="{% url 'index' %}">Return To Main page</a></button>
+    
+    {% for state, commandes in commandes_by_state.items %}
+        <div class="order-section">
+            <h2>{{ state|capfirst }} Orders</h2>
+            {% if commandes %}
+                <ul>
+                    {% for commande in commandes %}
+                        <li>
+                            <div class="order-info">
+                                <strong>Order ID:</strong> {{ commande.id }}<br>
+                                <strong>Owner:</strong> {{ commande.id_client.firstname }}<br>
+                                <strong>Status:</strong> {{ commande.etat }}
+                            </div>
+                            <div class="order-actions">
+                                {% if commande.etat == 'confirme' %}
+                                    <form method="post" action="{% url 'update_order_status' commande.id 'encours' %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-primary mt-2 forward">Accept Order</button>
+                                    </form>
+                                {% elif commande.etat == 'encours' %}
+                                    <form method="post" action="{% url 'update_order_status' commande.id 'livre' %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-success mt-2 forward">Order Delivered</button>
+                                    </form>
+                                    <form method="post" action="{% url 'update_order_status' commande.id 'confirme' %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-primary mt-2">Cancel</button>
+                                    </form>
+                                {% elif commande.etat == 'livre' %}
+                                    <form method="post" action="{% url 'update_order_status' commande.id 'encours' %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-primary mt-2 forward">Cancel</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No {{ state }} orders found.</p>
+            {% endif %}
+        </div>
+    {% endfor %}
+</body>
+</html>

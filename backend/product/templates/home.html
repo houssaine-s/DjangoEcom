@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load custom_tags %}
+{% block content %}
+
+<div class="container mt-5">
+    <h1>Repairable Products</h1>
+    <div class="row">
+        {% for product_slice in product_slices %}
+        
+        <div class="col-md-2">
+            {% for product in product_slice %}
+            <div class="card mb-4 h-3">
+                <img src="{{ product.path.url }}" class="card-img-top" alt="{{ product.nom }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.nom }}</h5>
+                    <p class="card-text">{{ product.description }}</p>
+                    <p class="card-text"><strong>Price:</strong> ${{ product.prix }}</p>
+                    <p class="card-text"><strong>Evaluation:</strong> {{ product.evaluation }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}
